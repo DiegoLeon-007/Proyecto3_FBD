@@ -1,0 +1,129 @@
+{
+  "collMod": "viajes",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "title": "Viaje completado (réplica ligera de VIAJE en Oracle)",
+      "required": [
+        "_id",
+        "conductor",
+        "placa_vehiculo",
+        "localidad_origen",
+        "hora_salida",
+        "hora_llegada",
+        "estado_viaje",
+        "pasajeros"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1,
+          "description": "ID IDENTITY de Oracle (id_viaje, id_localidad)"
+        },
+        "conductor": {
+          "bsonType": "object",
+          "required": [
+            "documento_identidad",
+            "nombre"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "documento_identidad": {
+              "bsonType": [
+                "int",
+                "long",
+                "double"
+              ],
+              "minimum": 1,
+              "maximum": 999999999999,
+              "description": "USUARIO.documento_identidad en Oracle"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 101,
+              "description": "nombre + ' ' + apellido"
+            }
+          }
+        },
+        "placa_vehiculo": {
+          "bsonType": "string",
+          "pattern": "^[A-Z0-9]{5,6}$"
+        },
+        "localidad_origen": {
+          "bsonType": "object",
+          "required": [
+            "id_localidad",
+            "nombre"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id_localidad": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1,
+              "description": "ID IDENTITY de Oracle (id_viaje, id_localidad)"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 20
+            }
+          }
+        },
+        "hora_salida": {
+          "bsonType": "date"
+        },
+        "hora_llegada": {
+          "bsonType": "date"
+        },
+        "estado_viaje": {
+          "enum": [
+            "COMPLETADO"
+          ],
+          "description": "Solo se replican viajes completados"
+        },
+        "pasajeros": {
+          "bsonType": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Acotado por VEHICULO.capacidad (1 a 8)",
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "documento_identidad",
+              "nombre"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "documento_identidad": {
+                "bsonType": [
+                  "int",
+                  "long",
+                  "double"
+                ],
+                "minimum": 1,
+                "maximum": 999999999999,
+                "description": "USUARIO.documento_identidad en Oracle"
+              },
+              "nombre": {
+                "bsonType": "string",
+                "minLength": 1,
+                "maxLength": 101,
+                "description": "nombre + ' ' + apellido"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}

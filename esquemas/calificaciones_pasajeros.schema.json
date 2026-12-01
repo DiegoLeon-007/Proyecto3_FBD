@@ -1,0 +1,100 @@
+{
+  "collMod": "calificaciones_pasajeros",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "title": "Calificación de un conductor a un pasajero",
+      "required": [
+        "_id",
+        "id_viaje",
+        "conductor",
+        "pasajero",
+        "puntuacion",
+        "fecha_creacion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "id_viaje": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1,
+          "description": "ID IDENTITY de Oracle (id_viaje, id_localidad)"
+        },
+        "conductor": {
+          "bsonType": "object",
+          "required": [
+            "documento_identidad",
+            "nombre"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "documento_identidad": {
+              "bsonType": [
+                "int",
+                "long",
+                "double"
+              ],
+              "minimum": 1,
+              "maximum": 999999999999,
+              "description": "USUARIO.documento_identidad en Oracle"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 101,
+              "description": "nombre + ' ' + apellido"
+            }
+          }
+        },
+        "pasajero": {
+          "bsonType": "object",
+          "required": [
+            "documento_identidad",
+            "nombre"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "documento_identidad": {
+              "bsonType": [
+                "int",
+                "long",
+                "double"
+              ],
+              "minimum": 1,
+              "maximum": 999999999999,
+              "description": "USUARIO.documento_identidad en Oracle"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 101,
+              "description": "nombre + ' ' + apellido"
+            }
+          }
+        },
+        "puntuacion": {
+          "bsonType": "int",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Calificación de 1 a 5 estrellas"
+        },
+        "comentario": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "description": "Comentario breve opcional"
+        },
+        "fecha_creacion": {
+          "bsonType": "date"
+        }
+      }
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}

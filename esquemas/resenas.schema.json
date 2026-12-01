@@ -1,0 +1,190 @@
+{
+  "collMod": "resenas",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "title": "Reseña de un pasajero a un conductor",
+      "required": [
+        "_id",
+        "id_viaje",
+        "conductor",
+        "pasajero",
+        "calificacion",
+        "comentario",
+        "fecha_creacion",
+        "estado",
+        "votos_utiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "id_viaje": {
+          "bsonType": [
+            "int",
+            "long"
+          ],
+          "minimum": 1,
+          "description": "ID IDENTITY de Oracle (id_viaje, id_localidad)"
+        },
+        "conductor": {
+          "bsonType": "object",
+          "required": [
+            "documento_identidad",
+            "nombre"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "documento_identidad": {
+              "bsonType": [
+                "int",
+                "long",
+                "double"
+              ],
+              "minimum": 1,
+              "maximum": 999999999999,
+              "description": "USUARIO.documento_identidad en Oracle"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 101,
+              "description": "nombre + ' ' + apellido"
+            }
+          }
+        },
+        "pasajero": {
+          "bsonType": "object",
+          "required": [
+            "documento_identidad",
+            "nombre"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "documento_identidad": {
+              "bsonType": [
+                "int",
+                "long",
+                "double"
+              ],
+              "minimum": 1,
+              "maximum": 999999999999,
+              "description": "USUARIO.documento_identidad en Oracle"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 101,
+              "description": "nombre + ' ' + apellido"
+            }
+          }
+        },
+        "calificacion": {
+          "bsonType": "int",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Calificación de 1 a 5 estrellas"
+        },
+        "comentario": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "fecha_creacion": {
+          "bsonType": "date"
+        },
+        "fecha_edicion": {
+          "bsonType": "date",
+          "description": "Última edición del pasajero (RF2)"
+        },
+        "estado": {
+          "enum": [
+            "PUBLICADA",
+            "DESTACADA",
+            "ELIMINADA"
+          ]
+        },
+        "votos_utiles": {
+          "bsonType": "int",
+          "minimum": 0
+        },
+        "respuesta": {
+          "bsonType": "object",
+          "required": [
+            "texto",
+            "fecha_creacion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "texto": {
+              "bsonType": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "fecha_creacion": {
+              "bsonType": "date"
+            },
+            "fecha_edicion": {
+              "bsonType": "date"
+            }
+          }
+        },
+        "eliminacion": {
+          "bsonType": "object",
+          "required": [
+            "por",
+            "fecha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "por": {
+              "enum": [
+                "PASAJERO",
+                "CONDUCTOR"
+              ]
+            },
+            "fecha": {
+              "bsonType": "date"
+            },
+            "motivo": {
+              "bsonType": "string",
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "estado": {
+              "enum": [
+                "ELIMINADA"
+              ]
+            }
+          },
+          "required": [
+            "eliminacion"
+          ]
+        },
+        {
+          "properties": {
+            "estado": {
+              "enum": [
+                "PUBLICADA",
+                "DESTACADA"
+              ]
+            }
+          },
+          "not": {
+            "required": [
+              "eliminacion"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}

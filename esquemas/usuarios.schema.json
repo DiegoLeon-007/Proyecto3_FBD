@@ -1,0 +1,137 @@
+{
+  "collMod": "usuarios",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "title": "Usuario (réplica de USUARIO en Oracle) con resumen de reputación",
+      "required": [
+        "_id",
+        "nombre",
+        "apellido",
+        "universidad",
+        "roles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": [
+            "int",
+            "long",
+            "double"
+          ],
+          "minimum": 1,
+          "maximum": 999999999999,
+          "description": "USUARIO.documento_identidad en Oracle"
+        },
+        "nombre": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "apellido": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "correo_institucional": {
+          "bsonType": "string",
+          "maxLength": 50,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "universidad": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "roles": {
+          "bsonType": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "CONDUCTOR",
+              "PASAJERO"
+            ]
+          }
+        },
+        "reputacion_conductor": {
+          "bsonType": "object",
+          "required": [
+            "total_resenas",
+            "suma_calificaciones",
+            "promedio",
+            "total_respondidas",
+            "total_eliminadas"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "total_resenas": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "suma_calificaciones": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "promedio": {
+              "bsonType": [
+                "double",
+                "int",
+                "decimal"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "total_respondidas": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "total_eliminadas": {
+              "bsonType": "int",
+              "minimum": 0
+            }
+          }
+        },
+        "reputacion_pasajero": {
+          "bsonType": "object",
+          "required": [
+            "total_calificaciones",
+            "suma_calificaciones",
+            "promedio",
+            "total_resenas_escritas"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "total_calificaciones": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "suma_calificaciones": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "promedio": {
+              "bsonType": [
+                "double",
+                "int",
+                "decimal"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "total_resenas_escritas": {
+              "bsonType": "int",
+              "minimum": 0
+            }
+          }
+        },
+        "fecha_sincronizacion": {
+          "bsonType": "date"
+        }
+      }
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}
