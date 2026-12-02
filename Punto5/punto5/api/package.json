@@ -1,0 +1,15 @@
+{
+  "name": "wheels-alpes-resenas-api",
+  "version": "1.0.0",
+  "description": "API REST que conecta la app APEX de Wheels Alpes con MongoDB (módulo de reseñas)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mongodb": "^6.10.0"
+  }
+}
